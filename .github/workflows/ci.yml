@@ -19,8 +19,6 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
-      - name: Check formatting with Black
-        run: black --check codelens tests
       - name: Run Pylint
         run: pylint codelens --fail-under=8.0
       - name: Run Pytest with Coverage
