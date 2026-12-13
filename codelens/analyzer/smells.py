@@ -64,4 +64,4 @@ class SmellDetector:
                     suggestion="Group related parameters into a dataclass.",
                 )
             )
-        return issuess
+        return issues
