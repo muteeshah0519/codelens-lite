@@ -32,4 +32,3 @@ class PlantUMLGenerator:
 
         lines.append("@enduml")
         return "\n".join(lines) + "\n"
-    

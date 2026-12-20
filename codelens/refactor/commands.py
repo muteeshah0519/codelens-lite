@@ -56,9 +56,17 @@ class ExtractMethodCommand(RefactoringCommand):
     def execute(self) -> None:
         content = self._snapshot()
         lines = content.splitlines()
-        extracted = [line.lstrip() for line in lines[self.start_line - 1 : self.end_line]]
-        indent = len(lines[self.start_line - 1]) - len(lines[self.start_line - 1].lstrip())
-        helper_block = [f"def {self.helper_name}():"] + [f"    {line}" for line in extracted] + [""]
+        extracted = [
+            line.lstrip() for line in lines[self.start_line - 1 : self.end_line]
+        ]
+        indent = len(lines[self.start_line - 1]) - len(
+            lines[self.start_line - 1].lstrip()
+        )
+        helper_block = (
+            [f"def {self.helper_name}():"]
+            + [f"    {line}" for line in extracted]
+            + [""]
+        )
         new_lines = (
             helper_block
             + lines[: self.start_line - 1]

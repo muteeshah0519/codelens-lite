@@ -4,8 +4,7 @@ from pathlib import Path
 from codelens.parser.python_parser import PythonParser
 from codelens.uml.plantuml_gen import PlantUMLGenerator
 
-
-SAMPLE_CODE = '''class Animal:
+SAMPLE_CODE = """class Animal:
     def speak(self):
         return "..."
 
@@ -15,7 +14,7 @@ class Dog(Animal):
         if speed > 5:
             return item
         return None
-'''
+"""
 
 
 def test_python_parser_extracts_classes_methods_and_complexity(tmp_path: Path) -> None:
