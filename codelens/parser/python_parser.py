@@ -15,9 +15,15 @@ class PythonParser:
         py_files = [root] if root.is_file() else sorted(root.rglob("*.py"))
 
         for py_file in py_files:
-            if any(part.startswith(".") or part == "__pycache__" for part in py_file.parts):
+            if any(
+                part.startswith(".") or part == "__pycache__" for part in py_file.parts
+            ):
                 continue
-            modules.append(self.parse_file(py_file, base_dir=root if root.is_dir() else root.parent))
+            modules.append(
+                self.parse_file(
+                    py_file, base_dir=root if root.is_dir() else root.parent
+                )
+            )
 
         return ProjectModel(
             repo_name=root.resolve().name,
@@ -25,7 +31,9 @@ class PythonParser:
             modules=modules,
         )
 
-    def parse_file(self, file_path: str | Path, base_dir: Path | None = None) -> ModuleInfo:
+    def parse_file(
+        self, file_path: str | Path, base_dir: Path | None = None
+    ) -> ModuleInfo:
         """Parse a single Python file and extract module, class, and method metadata."""
         path = Path(file_path)
         source = path.read_text(encoding="utf-8")
@@ -65,7 +73,9 @@ class PythonParser:
             methods=methods,
         )
 
-    def _extract_method(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> MethodInfo:
+    def _extract_method(
+        self, node: ast.FunctionDef | ast.AsyncFunctionDef
+    ) -> MethodInfo:
         end_lineno = getattr(node, "end_lineno", node.lineno) or node.lineno
         params = [arg.arg for arg in node.args.args if arg.arg != "self"]
         complexity = 1 + sum(
@@ -73,7 +83,15 @@ class PythonParser:
             for child in ast.walk(node)
             if isinstance(
                 child,
-                (ast.If, ast.For, ast.AsyncFor, ast.While, ast.ExceptHandler, ast.With, ast.IfExp),
+                (
+                    ast.If,
+                    ast.For,
+                    ast.AsyncFor,
+                    ast.While,
+                    ast.ExceptHandler,
+                    ast.With,
+                    ast.IfExp,
+                ),
             )
         )
         return MethodInfo(
@@ -84,4 +102,3 @@ class PythonParser:
             complexity=complexity,
             parameters=params,
         )
-        
